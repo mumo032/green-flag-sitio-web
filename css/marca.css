@@ -1,49 +1,32 @@
 /* SISTEMA DE MARCA GREEN FLAG
-   Único lugar donde se definen colores, letras, espacios y la forma de la marca.
-   Si algo cambia aquí, cambia en todo el sitio. */
+   Único lugar donde se definen colores, letras y espacios. Si algo cambia aquí, cambia en todo el sitio. */
 
 @font-face { font-family: "Anton"; src: url("../assets/fuentes/anton.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("../assets/fuentes/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
-  /* Paleta decidida */
   --arena: #EDE6DA;
   --azul: #16303A;
   --terracota: #B5562E;
   --cafe: #5A524A;
-
-  /* Tonos de apoyo: salen de mezclar la paleta, solo para fondos de foto */
-  --arena-sombra: #DDD3C2;
-  --arcilla: #DDB59C;
-  --niebla: #B9C3C1;
-  --terracota-oscura: #96431F;
+  --terracota-oscura: #96431F; /* solo al pasar el cursor por un botón */
 
   --titulos: "Anton", Impact, "Arial Narrow", sans-serif;
   --textos: "Manrope", system-ui, sans-serif;
-
-  /* Espacios: base de 8 px */
-  --aire: clamp(64px, 10vw, 128px);
-  --margen: max(20px, calc((100vw - 1200px) / 2), 4vw);
-
-  /* La forma de la marca: una bandera que también es una hoja */
-  --hoja: 0 28% 0 28%;
+  --margen: max(20px, 4vw);
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; color-scheme: light; background: var(--arena); color: var(--cafe); font: 400 17px/1.6 var(--textos); overflow-x: clip; }
-img { display: block; max-width: 100%; }
-p { margin: 0; max-width: 60ch; }
-h1, h2, h3 { margin: 0; color: var(--azul); }
-h1, h2 { font: 400 clamp(48px, 8vw, 104px)/1.16 var(--titulos); letter-spacing: .03em; text-transform: uppercase; text-wrap: balance; }
-h3 { font: 700 24px/1.25 var(--textos); }
+img, canvas { display: block; max-width: 100%; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--titulos); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1.16; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--terracota); outline-offset: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 32px; border: 0; border-radius: 99px; background: var(--terracota); color: #fff; font: 700 17px/1.2 var(--textos); text-align: center; text-decoration: none; cursor: pointer; transition: background .2s; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 30px; border: 0; border-radius: 99px; background: var(--terracota); color: #fff; font: 700 17px/1.2 var(--textos); text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
 .boton:hover { background: var(--terracota-oscura); }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+.boton:active { transform: scale(.97); }
+.boton.claro { background: var(--arena); color: var(--azul); }
+.boton.claro:hover { background: #fff; }

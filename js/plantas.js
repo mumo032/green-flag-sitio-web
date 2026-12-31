@@ -1,26 +1,23 @@
-// CONTENIDO DEL CATÁLOGO. Para cambiar, agregar o quitar una planta se edita solo este archivo.
+// CONTENIDO DE LAS PLANTAS. Para cambiar textos, precio o fotos se edita solo este archivo.
 // "precio" vacío: la ficha dice que se consulta por WhatsApp.
-// "foto": hoy es una ilustración provisoria; se reemplaza por la foto real.
+// "foto": nombre de las imágenes en assets/img (una -ancha para computador y una -alta para celular).
 const PLANTAS = [
   {
-    id: "monstera", nombre: "Monstera deliciosa", cientifico: "Monstera deliciosa",
-    foto: "assets/plantas/monstera.svg", fondo: "var(--arcilla)",
-    dificultad: "Fácil", frase: "Hojas grandes y recortadas que llenan un rincón por sí solas.",
-    luz: "Mucha, sin sol directo", riego: "Cuando se seque la capa de arriba", mascotas: "No, es tóxica si la muerden",
-    precio: "", nivel: "mucha", porque: "Con harta claridad saca hojas más grandes y más recortadas. Déjala cerca de la ventana, sin sol directo."
+    id: "lengua-de-suegra", nombre: "Lengua de suegra", titular: ["Lengua", "de suegra"], cientifico: "Dracaena trifasciata",
+    luz: "Poca", foto: "poca", oscuro: true, alt: "Lengua de suegra en maceta crema, en un rincón con poca luz",
+    frase: "Aguanta un rincón oscuro y perdona que te olvides de regarla.",
+    ficha: { Luz: "Se adapta a poca luz", Riego: "Poco, con la tierra bien seca", Dificultad: "Fácil", "Segura para mascotas": "No, es tóxica si la muerden" }, precio: ""
   },
   {
-    id: "lengua-de-suegra", nombre: "Lengua de suegra", cientifico: "Dracaena trifasciata",
-    foto: "assets/plantas/lengua-de-suegra.svg", fondo: "var(--niebla)",
-    dificultad: "Fácil", frase: "Aguanta poca luz y pocos riegos. Ideal si es tu primera planta.",
-    luz: "Se adapta a poca luz", riego: "Poco, con la tierra bien seca", mascotas: "No, es tóxica si la muerden",
-    precio: "", nivel: "poca", porque: "Aguanta un rincón con poca luz y perdona que te olvides de regarla."
+    id: "calathea", nombre: "Calathea", titular: ["Calathea"], cientifico: "Goeppertia orbifolia",
+    luz: "Media", foto: "media", alt: "Calathea en maceta azul, con luz suave de ventana",
+    frase: "Sus hojas se mueven con la luz del día. Pide atención y se nota.",
+    ficha: { Luz: "Media, nunca sol directo", Riego: "Tierra siempre algo húmeda", Dificultad: "Exigente", "Segura para mascotas": "Sí, no es tóxica" }, precio: ""
   },
   {
-    id: "calathea", nombre: "Calathea", cientifico: "Goeppertia",
-    foto: "assets/plantas/calathea.svg", fondo: "var(--arena-sombra)",
-    dificultad: "Exigente", frase: "Hojas con dibujo que se mueven con la luz del día. Pide atención.",
-    luz: "Media, nunca sol directo", riego: "Tierra siempre algo húmeda", mascotas: "Sí, no es tóxica",
-    precio: "", nivel: "media", porque: "La luz suave mantiene vivo el dibujo de sus hojas. Pide más atención que las otras dos."
+    id: "monstera", nombre: "Monstera deliciosa", titular: ["Monstera"], cientifico: "Monstera deliciosa",
+    luz: "Mucha", foto: "mucha", alt: "Monstera deliciosa en maceta terracota, junto a la luz de una ventana",
+    frase: "Hojas grandes y recortadas que llenan un rincón por sí solas.",
+    ficha: { Luz: "Mucha, sin sol directo todo el día", Riego: "Cuando se seque la capa de arriba", Dificultad: "Fácil", "Segura para mascotas": "No, es tóxica si la muerden" }, precio: ""
   }
 ];

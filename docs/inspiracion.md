@@ -1,24 +1,21 @@
-# De dónde sale cada idea
-
-Inspiración, no copia: de cada referencia se toma un principio.
+# De dónde sale cada idea (segunda propuesta)
 
 | Referencia | Qué tomamos | Dónde se ve |
 | --- | --- | --- |
-| Apple | Una idea por sección, mucho aire, producto protagonista, botones píldora | Todo el sitio |
-| Nike | Titulares cortos, gruesos y en mayúscula | Portada y títulos |
-| [OTTO, en Lapa Ninja](https://www.lapa.ninja/post/otto-objects/) | Pocos productos tratados como objetos de colección; el titular se revela al entrar | Portada y catálogo de tres plantas |
-| [FURIES, en Lapa Ninja](https://www.lapa.ninja/post/furies/) | Bloque partido en dos con movimiento suave al bajar; fotos que reaccionan al cursor | Portada y tarjetas |
-| [Tiendas, en Mobbin](https://mobbin.com/explore/web/screens/shop-storefront) | Lista de productos en grilla simple, con el detalle aparte | Catálogo y ficha |
-| [Filtros, en Mobbin](https://mobbin.com/explore/mobile/flows/filtering-sorting) | Elegir y ver el resultado sin salir de la pantalla | Selector "¿Cuánta luz tienes?" |
+| [VONDER, en Lapa Ninja](https://www.lapa.ninja/post/vonder/) | Palabra gigante de lado a lado con el protagonista delante; imagen que se revela | Portada y "Somos hermanos" |
+| [OTTO, en Lapa Ninja](https://www.lapa.ninja/post/otto-objects/) | Un solo objeto, iluminado como en un estudio, sobre fondo oscuro; pieza en 3D | Portada y las tres plantas |
+| [FURIES, en Lapa Ninja](https://www.lapa.ninja/post/furies/) | Sección que se queda fija mientras cambia por dentro | "¿Cuánta luz tienes?" |
+| [Efectos de scroll, en Mobbin](https://mobbin.com/explore/sites/styles/scroll-effects) | Una idea por pantalla, conectadas por el scroll | Todo el recorrido |
+| Apple | El producto se mueve cuadro a cuadro según cuánto bajas | La monstera que crece |
+| Nike | Titulares cortos, gruesos y en mayúscula | Todos los títulos |
 
-## Límites de esta revisión
+Lapa Ninja y Mobbin se miraron en el navegador (portadas y descripción de efectos, no los videos completos). Dribbble pidió verificar que éramos humanos, así que no se usó.
 
-- Lapa Ninja y Mobbin se revisaron por el texto público de sus fichas (secciones, efectos, componentes), no por las capturas. El detalle de Mobbin pide cuenta.
-- Dribbble no entregó contenido, así que ninguna idea viene de ahí.
-- Lo de Apple y Nike viene de la mini guía de estilo ya decidida para la marca.
+## Lo propio
 
-## Lo propio de Green Flag
+- La planta crece y empuja las palabras: "Más vida" se cuenta con movimiento, no con un texto.
+- En vez de catálogo, una misma pieza cambia de luz. El cliente responde lo único que sabe de su casa.
 
-- **La forma:** una hoja que también es bandera. Está en el logo y recorta fotos, etiquetas y tarjetas.
-- **El verde lo ponen las plantas**, nunca la marca.
-- **La luz como puerta de entrada:** en vez de filtrar por categoría, el cliente responde lo único que sabe de su casa.
+## Las imágenes
+
+Las plantas son modelos 3D hechos para este sitio (Blender), sin fotos de terceros. Sirven hasta tener fotos propias: no muestran plantas que estén a la venta. Los archivos de `herramientas/` permiten volver a generarlas; el sitio no los usa.
