@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Flag plantas</title>
+<meta name="claude:search" content="Sitio web de Green Flag, plantas tropicales de interior con macetas de diseño. Muestra el catálogo con la ficha de cada planta, un selector de luz que recomienda una planta y contacto por WhatsApp. Minimalista, en arena, azul profundo y terracota.">
+<meta name="description" content="Plantas tropicales de interior, elegidas una por una y cuidadas por hermanos en un invernadero de casa.">
+<meta name="theme-color" content="#EDE6DA">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="css/sitio.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <a href="#inicio"><img src="assets/logo/logo-color.svg" alt="Green Flag, inicio"></a>
+  <nav aria-label="Principal">
+    <a href="#plantas">Plantas</a>
+    <a class="extra" href="#luz">Tu luz</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <h1><span><b>Más vida</b></span><span><b>para ti</b></span></h1>
+    <div class="escena"><img src="assets/plantas/monstera.svg" alt="Monstera deliciosa en una maceta terracota"></div>
+    <div class="texto">
+      <p>Ofrecemos más vida porque nos preocupamos por los nuestros.</p>
+      <a class="boton" data-mensaje="Hola, ¿me ayudan a elegir mi planta?" href="https://wa.me/">Ayúdame a elegir mi planta</a>
+    </div>
+  </section>
+
+  <section class="promesa">
+    <h2>Plantas que sobreviven</h2>
+    <ul>
+      <li><h3>Elegidas una por una</h3><p>Crecen con nosotros y solo sale del invernadero la que está lista para tu casa.</p></li>
+      <li><h3>Para tu espacio</h3><p>Nos cuentas cuánta luz tienes y cuánto tiempo. Te decimos cuál te va a durar.</p></li>
+      <li><h3>Con ayuda después</h3><p>Te enseñamos a cuidarla. Si algo le pasa, nos escribes.</p></li>
+    </ul>
+  </section>
+
+  <section class="catalogo" id="plantas">
+    <h2>Plantas</h2>
+    <ul id="lista"></ul>
+  </section>
+
+  <section class="luz" id="luz" data-nivel="poca">
+    <div class="pieza" aria-hidden="true"><div class="rayo"></div></div>
+    <div class="panel">
+      <h2>¿Cuánta luz tienes?</h2>
+      <fieldset class="niveles" aria-label="Luz en tu espacio">
+        <label><input type="radio" name="luz" id="luz-poca" value="poca" checked><span>Poca</span></label>
+        <label><input type="radio" name="luz" id="luz-media" value="media"><span>Media</span></label>
+        <label><input type="radio" name="luz" id="luz-mucha" value="mucha"><span>Mucha</span></label>
+      </fieldset>
+      <div class="respuesta" aria-live="polite"></div>
+      <a class="boton" id="boton-luz" href="https://wa.me/">Consultar por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <img src="assets/plantas/invernadero.svg" alt="Ilustración de un invernadero de casa lleno de plantas" loading="lazy">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p>Somos hermanos y cultivamos plantas tropicales de interior en un invernadero casero, en Chile.</p>
+      <p>Green Flag es un emprendimiento familiar: las plantas crecen con nosotros antes de llegar a tu casa.</p>
+    </div>
+  </section>
+</main>
+
+<section class="hablamos">
+  <h2>¿Hablamos?</h2>
+  <a class="boton" data-mensaje="Hola, vi su página y quiero preguntarles algo." href="https://wa.me/">Escríbenos por WhatsApp</a>
+  <footer><img src="assets/logo/logo-claro.svg" alt="Green Flag"><span>Plantas de interior cuidadas en familia, en Chile</span></footer>
+</section>
+
+<dialog aria-labelledby="titulo-ficha">
+  <button class="cerrar" type="button">Cerrar</button>
+  <div class="foto" id="foto-ficha"></div>
+  <div class="ficha" id="contenido-ficha"></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/plantas.js"></script>
+<script src="js/sitio.js"></script>
+</body>
+</html>
