@@ -1,5 +1,5 @@
 /* PÁGINA PRINCIPAL, pensada primero para celular.
-   Se recorre con scroll normal. Solo hay dos movimientos: la entrada de la portada y un leve ascenso de las fotos. */
+   Se recorre con scroll normal. El movimiento principal es el sol que arrastra la persona; el resto son gestos cortos. */
 
 html { scroll-behavior: smooth; }
 
@@ -18,26 +18,52 @@ html { scroll-behavior: smooth; }
 .pie p { max-width: 32ch; line-height: 1.45; }
 @keyframes entrar { from { opacity: 0; transform: translateY(32px) scale(.94); } }
 
-/* 2. Plantas */
-.plantas { padding: clamp(64px, 9vw, 120px) var(--margen); max-width: 1400px; margin: auto; }
-.plantas h2, .nosotros h2 { color: var(--azul); font-size: clamp(44px, 8vw, 112px); }
-.plantas > p { margin-top: 12px; max-width: 44ch; font-size: 18px; }
-.plantas ul { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 48px; }
-.planta { display: block; text-decoration: none; }
-.planta span { display: block; overflow: hidden; border-radius: 24px; }
-.planta img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s; }
-.planta:hover img { transform: scale(1.03); }
-.planta small { display: block; margin-top: 18px; color: var(--terracota-oscura); font-size: 16px; font-weight: 700; }
-.planta h3 { margin: 2px 0 6px; color: var(--azul); font-size: 38px; }
-.planta u { display: inline-block; padding: 10px 0; color: var(--azul); font-weight: 700; text-underline-offset: 6px; }
+/* 2. Mueve el sol: tres fotos de la misma pieza, una sobre otra. Al arrastrar solo cambia su transparencia. */
+.sol { display: flex; flex-direction: column; background: var(--azul); color: #fff; transition: background .6s, color .6s; }
+.sol[data-momento="tarde"] { background: var(--terracota); }
+.sol[data-momento="dia"] { background: var(--arena); color: var(--azul); }
+.pieza { position: relative; height: min(112vw, 56svh); min-height: 300px; overflow: hidden; }
+.pieza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; will-change: opacity; }
+.panel { display: grid; gap: 14px; padding: 24px var(--margen) 36px; }
+.sol h2 { font-size: min(10.4vw, 64px); white-space: nowrap; }
+.cielo { position: relative; overflow: hidden; height: 64px; border-radius: 99px; background: linear-gradient(90deg, #0c1f28, #96431F 50%, #F3D9A4); box-shadow: 0 0 0 2px currentColor; }
+.cielo input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; appearance: none; -webkit-appearance: none; cursor: grab; touch-action: pan-y; }
+/* El control real es invisible y mide lo mismo que el sol, para que en iPhone se pueda tomar con el pulgar */
+.cielo input::-webkit-slider-thumb { -webkit-appearance: none; width: 64px; height: 64px; }
+.cielo input::-moz-range-thumb { width: 64px; height: 64px; border: 0; }
+.cielo input:active { cursor: grabbing; }
+.cielo:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 6px; }
+/* Una luna creciente que se va llenando hasta ser sol */
+.astro { position: absolute; top: 6px; left: 6px; width: calc(100% - 64px); height: 52px; pointer-events: none; transform: translateX(calc(var(--l, 0) * 1%)); }
+.astro::before { content: ""; position: absolute; width: 52px; height: 52px; border-radius: 50%; box-shadow: inset calc(-15px - var(--l, 0) * .42px) calc(-5px - var(--l, 0) * .1px) 0 0 #FFF3D6, 0 0 calc(var(--l, 0) * .28px) calc(var(--l, 0) * .05px) #FFD98A; transform: rotate(calc(var(--l, 0) * .9deg)); }
+.horas { display: flex; justify-content: space-between; margin-top: -8px; }
+.horas button { min-width: 64px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 16px var(--textos); cursor: pointer; }
+.horas button:first-child { text-align: left; } .horas button:last-child { text-align: right; }
+.sirve { min-height: 168px; }
+.sirve > div { animation: cambiar .35s ease-out; }
+.sirve h3 { font-size: 38px; }
+.sirve p { max-width: 36ch; line-height: 1.45; }
+.sirve a { display: inline-block; padding: 12px 0; font-weight: 700; text-underline-offset: 6px; }
+@keyframes cambiar { from { opacity: 0; transform: translateY(10px); } }
 
-/* 3. Nosotros */
+/* 3. Lista de plantas */
+.plantas { padding: clamp(56px, 8vw, 110px) var(--margen); max-width: 1400px; margin: auto; }
+.plantas h2, .nosotros h2 { color: var(--azul); font-size: clamp(44px, 8vw, 100px); }
+.plantas > p { margin-top: 12px; max-width: 44ch; font-size: 18px; }
+.plantas ul { list-style: none; margin: 28px 0 0; padding: 0; }
+.planta { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid #16303A2e; text-decoration: none; }
+.planta img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.planta small { display: block; color: var(--terracota-oscura); font-size: 16px; font-weight: 700; }
+.planta h3 { color: var(--azul); font-size: 28px; }
+.planta u { display: inline-block; margin-top: 4px; color: var(--azul); font-weight: 700; text-underline-offset: 6px; }
+
+/* 4. Nosotros */
 .nosotros { display: grid; }
 .nosotros img { width: 100%; height: auto; }
 .nosotros div { padding: 36px var(--margen) 72px; }
 .nosotros p { margin-top: 12px; max-width: 44ch; font-size: 18px; }
 
-/* 4. Cierre */
+/* 5. Cierre */
 .hablamos { display: grid; gap: 24px; justify-items: center; padding: clamp(72px, 10vw, 120px) var(--margen) 24px; background: var(--terracota); color: var(--arena); text-align: center; }
 .hablamos h2 { font-size: min(17.4vw, 200px); white-space: nowrap; }
 .hablamos p { max-width: 32ch; font-size: 20px; line-height: 1.45; }
@@ -69,7 +95,13 @@ dialog .boton { width: 100%; }
   .portada > img { position: absolute; inset: auto 0 -2%; height: 88%; margin: 0; }
   .pie { position: relative; display: flex; justify-content: space-between; align-items: end; margin-top: auto; text-align: left; }
   .pie p { max-width: 24ch; }
-  .plantas ul { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .sol { display: grid; grid-template-columns: 1fr 1fr; min-height: min(100svh, 860px); }
+  .pieza { height: 100%; }
+  .panel { align-content: center; gap: 20px; padding: 56px var(--margen) 56px 5vw; }
+  .sol h2 { font-size: min(4.8vw, 92px); }
+  .sirve h3 { font-size: 64px; } .sirve p { font-size: 20px; }
+  .plantas ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .planta { grid-template-columns: 120px 1fr; }
   .nosotros { grid-template-columns: 3fr 2fr; align-items: center; background: #DDD3C2; }
   .nosotros img { height: 100%; object-fit: cover; }
   .nosotros div { padding: 64px var(--margen) 64px 56px; }

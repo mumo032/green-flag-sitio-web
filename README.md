@@ -5,11 +5,12 @@ Plantas de interior con pedidos por WhatsApp. HTML, CSS y JavaScript sin framewo
 | Quiero cambiar | Archivo |
 | --- | --- |
 | Una planta, su precio o su foto | `js/plantas.js` |
+| Qué planta sale de noche, de tarde o de día | `hora` en `js/plantas.js` (0, 50 o 100) |
 | El número de WhatsApp | `js/config.js` |
 | Colores y letras | `css/marca.css` |
 | La disposición y los movimientos | `css/sitio.css` |
 | Los textos fijos | `index.html` |
-| Cómo se abre cada ficha | `js/sitio.js` |
+| Cómo se mueve el sol y se abre cada ficha | `js/sitio.js` |
 
 `assets/logo-opciones/` tiene los cuatro bocetos de logo (a, b, c, d). El origen de las ideas está en `docs/inspiracion.md`.
 

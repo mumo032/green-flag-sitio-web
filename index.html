@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Green Flag plantas</title>
-<meta name="claude:search" content="Catálogo sencillo de Green Flag, plantas de interior, pensado para el celular. Muestra cada planta según la luz que necesita, con su ficha de cuidados y contacto por WhatsApp. Titulares grandes en azul profundo, arena y terracota.">
+<meta name="claude:search" content="Catálogo sencillo de Green Flag, plantas de interior, pensado para el celular. Al arrastrar un sol, una pieza pasa de noche a tarde y a día y muestra la planta que sirve para esa luz. Incluye la lista de plantas, su ficha de cuidados y contacto por WhatsApp. Titulares grandes en azul profundo, arena y terracota.">
 <meta name="description" content="Plantas tropicales de interior, elegidas una por una y cuidadas por hermanos en un invernadero de casa.">
 <meta name="theme-color" content="#16303A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5562E'/%3E%3C/svg%3E">
@@ -28,8 +28,21 @@
     </div>
   </section>
 
+  <section class="sol" id="luz" data-momento="noche">
+    <div class="pieza" id="pieza"></div>
+    <div class="panel">
+      <h2>¿Cuánta luz tienes?</h2>
+      <div class="cielo">
+        <input type="range" id="hora" min="0" max="100" value="0" aria-label="Mueve el sol: de poca a mucha luz">
+        <span class="astro" aria-hidden="true"></span>
+      </div>
+      <div class="horas" aria-hidden="true"><button type="button" tabindex="-1" data-a="0">Noche</button><button type="button" tabindex="-1" data-a="50">Tarde</button><button type="button" tabindex="-1" data-a="100">Día</button></div>
+      <div class="sirve" id="sirve" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="plantas" id="plantas">
-    <h2>¿Cuánta luz tienes?</h2>
+    <h2>Todas las plantas</h2>
     <p>Elegimos cada planta una por una y te ayudamos antes y después de comprar.</p>
     <ul id="lista"></ul>
   </section>

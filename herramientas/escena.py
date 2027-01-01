@@ -167,3 +167,19 @@ def familia():
     grupo(lambda:suegra(1),(2.95,-.75,0),.55,1.4); grupo(lambda:monstera(.42),(-2.85,-.55,0),.8,.6); grupo(lambda:calathea(1),(-.85,-1.05,0),.5,2)
     grupo(lambda:monstera(.3),(.95,-1.15,0),.62,-.5)
     cuarto('mucha'); cam((0,-11,2.5),(0,0,1.72),45)
+def momento(m):
+    pared={'noche':'#5F7A86','tarde':'#D9A277','dia':'#E6DAC6'}[m]
+    w=flat('pared',pared,.9,1,3,.04,pared); p=flat('piso','#8A5A3C',.5,1,4,.05,'#74482E')
+    mesh('w',[(-9,1.5,-1),(9,1.5,-1),(9,1.5,8),(-9,1.5,8)],[(0,1,2,3)],None,w)
+    mesh('m',[(-9,-9,0),(9,-9,0),(9,1.5,0),(-9,1.5,0)],[(0,1,2,3)],None,p)
+    N=flat('marco','#FFFFFF',.8); D=V({'noche':(.5,.95,-.45),'tarde':(.95,.95,-.20),'dia':(.30,.95,-.70)}[m]).normalized()
+    O=V(({'noche':-.35,'tarde':.25,'dia':-.1}[m],1.5,{'noche':2.6,'tarde':2.2,'dia':2.3}[m]))-D*6
+    def q(x0,x1,z0,z1): mesh('g',[O+V((x0,0,z0)),O+V((x1,0,z0)),O+V((x1,0,z1)),O+V((x0,0,z1))],[(0,1,2,3)],None,N)
+    W=1.5;H=1.75; q(-20,-W,-20,20);q(W,20,-20,20);q(-W,W,H,20);q(-W,W,-20,-H);q(-.07,.07,-H,H);q(-W,W,-.07,.07)
+    l=bpy.data.lights.new('sol','SUN'); l.energy={'noche':2.6,'tarde':7,'dia':7}[m]; l.angle={'noche':.05,'tarde':.05,'dia':.015}[m]; l.color=srgb({'noche':'#A9CBEA','tarde':'#FFAA6A','dia':'#FFF0D6'}[m])[:3]
+    o=bpy.data.objects.new('sol',l); o.rotation_euler=D.to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o)
+    for ob in S.objects:
+        if ob.name.split('.')[0]=='g': ob.visible_camera=False; ob.visible_diffuse=False; ob.visible_glossy=False
+    world({'noche':'#4F7390','tarde':'#EFC3A0','dia':'#F4EEE2'}[m],{'noche':.42,'tarde':.62,'dia':.95}[m])
+    light((-3,-6,4),(0,0,1.6),4,{'noche':60,'tarde':80,'dia':150}[m],{'noche':'#9FC0D8','tarde':'#FFD0A8','dia':'#FFF8EC'}[m])
+    c=cam((0,-10,2.35),(0,0,1.95),74); c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=64; c.shift_y=.01
